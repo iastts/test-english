@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hello">
+  <rect width="512" height="512" rx="96" fill="#0e1a28"/>
+  <rect x="56" y="56" width="400" height="400" rx="72" fill="#1f5eff"/>
+  <text x="256" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="210" fill="#eef4fb">Aa</text>
+</svg>

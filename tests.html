@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hello — тесты</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; margin: 24px; background: #f3f7fb; color: #0e1a28; }
+    h1 { font-size: 28px; }
+    .ok { color: #147060; }
+    .bad { color: #c2330c; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Проверки logic.js</h1>
+  <p id="summary"></p>
+  <ul id="results"></ul>
+  <script src="logic.js"></script>
+  <script>
+    const L = window.HELLO_LOGIC;
+    const results = [];
+    function assert(name, cond) {
+      results.push({ name, ok: Boolean(cond) });
+    }
+
+    assert("clampScore caps at 2", L.clampScore(9) === 2);
+    assert("clampScore floors at 0", L.clampScore(-3) === 0);
+    assert("clampScore keeps 1", L.clampScore(1) === 1);
+    assert("clampScore invalid -> 0", L.clampScore("x") === 0);
+
+    assert("wordKey joins", L.wordKey("colors", "red") === "colors::red");
+
+    assert("normalize trims and lowercases", L.normalizeAnswer("  Привет! ") === "привет");
+    assert("normalize ё->е", L.normalizeAnswer("зелёный") === "зеленый");
+    assert("answersMatch exact", L.answersMatch("Hello", "hello"));
+    assert("answersMatch article", L.answersMatch("a cat", "cat"));
+    assert("answersMatch rejects empty", !L.answersMatch("", "cat"));
+
+    const wrong = L.pickWrongOptions("red", "en", [
+      [{ word: { en: "red" } }, { word: { en: "blue" } }, { word: { en: "green" } }],
+      [{ word: { en: "blue" } }, { word: { en: "yellow" } }]
+    ], 3);
+    assert("pickWrongOptions size", wrong.length === 3);
+    assert("pickWrongOptions excludes answer", !wrong.includes("red"));
+
+    const migrated = L.migrateProgress({ speak: false, scores: { "a::b": 2 }, days: ["2026-01-01"] });
+    assert("migrate speak -> auto off", migrated.autoSpeak === false);
+    assert("migrate speak -> manual off", migrated.manualSpeak === false);
+    assert("migrate keeps scores", migrated.scores["a::b"] === 2);
+
+    const payload = L.exportPayload(migrated);
+    const imported = L.importPayload(payload);
+    assert("export/import roundtrip score", imported.scores["a::b"] === 2);
+    assert("export version 2", payload.version === 2);
+
+    const list = document.getElementById("results");
+    let passed = 0;
+    results.forEach((item) => {
+      if (item.ok) passed += 1;
+      const li = document.createElement("li");
+      li.className = item.ok ? "ok" : "bad";
+      li.textContent = (item.ok ? "OK — " : "FAIL — ") + item.name;
+      list.appendChild(li);
+    });
+    document.getElementById("summary").textContent = passed + " / " + results.length + " пройдено";
+    document.title = (passed === results.length ? "PASS" : "FAIL") + " — Hello tests";
+  </script>
+</body>
+</html>

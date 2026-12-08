@@ -1,0 +1,25 @@
+{
+  "name": "Hello — английский с нуля",
+  "short_name": "Hello",
+  "description": "Первые английские слова: уроки, карточки, тест и алфавит. Работает без аккаунта.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d5e0ea",
+  "theme_color": "#0e1a28",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
